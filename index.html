@@ -1,0 +1,62 @@
+import { createClient } from '@supabase/supabase-js';
+
+// Replace these with your actual Supabase project values after creating project at supabase.com
+const SUPABASE_URL = process.env.REACT_APP_SUPABASE_URL || 'https://rhpzwotnqfytaidtinth.supabase.co';
+const SUPABASE_ANON_KEY = process.env.REACT_APP_SUPABASE_ANON_KEY || 'sb_publishable_XQWrxeZQFqgAsohl__maBQ_ejcdrKSf';
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ── AUTH ─────────────────────────────────────────
+export async function signIn(email, password) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  return { data, error };
+}
+export async function signOut() {
+  return await supabase.auth.signOut();
+}
+export async function getSession() {
+  const { data } = await supabase.auth.getSession();
+  return data.session;
+}
+
+// ── UPLOADS — save parsed data ───────────────────
+export async function saveUpload(payload) {
+  // payload: { report_date, label, filename, kpis, outpatient, signoff, denied, deductible, eligibility, settled }
+  const { data, error } = await supabase
+    .from('daily_reports')
+    .insert([payload])
+    .select()
+    .single();
+  return { data, error };
+}
+
+export async function getAllReports() {
+  const { data, error } = await supabase
+    .from('daily_reports')
+    .select('id, report_date, label, filename, kpis, created_at')
+    .order('report_date', { ascending: false });
+  return { data: data || [], error };
+}
+
+export async function getReport(id) {
+  const { data, error } = await supabase
+    .from('daily_reports')
+    .select('*')
+    .eq('id', id)
+    .single();
+  return { data, error };
+}
+
+export async function deleteReport(id) {
+  return await supabase.from('daily_reports').delete().eq('id', id);
+}
+
+export async function getReportsByRange(from, to) {
+  const { data, error } = await supabase
+    .from('daily_reports')
+    .select('*')
+    .gte('report_date', from)
+    .lte('report_date', to)
+    .order('report_date', { ascending: true });
+  return { data: data || [], error };
+}

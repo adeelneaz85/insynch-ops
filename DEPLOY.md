@@ -1,0 +1,2 @@
+REACT_APP_SUPABASE_URL=https://rhpzwotnqfytaidtinth.supabase.co
+REACT_APP_SUPABASE_ANON_KEY=sb_publishable_XQWrxeZQFqgAsohl__maBQ_ejcdrKSf

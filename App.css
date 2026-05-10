@@ -1,0 +1,112 @@
+# InSynch Health Ops — Deploy Guide
+# Total time: ~20 minutes | Total cost: $0
+
+## STEP 1 — Create Supabase Project (5 min)
+
+1. Go to https://supabase.com → Sign Up (free)
+2. Click "New Project"
+   - Name: insynch-ops
+   - Password: (save this)
+   - Region: US East
+3. Wait ~2 minutes for project to launch
+4. Go to Settings → API
+   - Copy "Project URL" → this is REACT_APP_SUPABASE_URL
+   - Copy "anon public" key → this is REACT_APP_SUPABASE_ANON_KEY
+5. Go to SQL Editor → paste contents of supabase_schema.sql → Run
+
+## STEP 2 — Create Team Users (2 min)
+
+In Supabase → Authentication → Users → Add User:
+
+| Email | Password | Role |
+|-------|----------|------|
+| adeel@insynchhealth.com | (strong pw) | Executive |
+| billing@insynchhealth.com | (strong pw) | Billing |
+| backoffice@insynchhealth.com | (strong pw) | BackOffice |
+
+## STEP 3 — Add Your Supabase Keys (1 min)
+
+Create file: .env.local (in project root, next to package.json)
+
+```
+REACT_APP_SUPABASE_URL=https://your-project-ref.supabase.co
+REACT_APP_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+Replace with your actual values from Step 1.
+
+## STEP 4 — Deploy to Vercel (5 min)
+
+Option A: Via GitHub (recommended)
+1. Push this folder to GitHub:
+   git init
+   git add .
+   git commit -m "InSynch Ops Dashboard"
+   gh repo create insynch-ops --public --push
+2. Go to https://vercel.com → Import Git Repository
+3. Select your repo → Framework: Create React App
+4. Add Environment Variables:
+   REACT_APP_SUPABASE_URL = (from step 1)
+   REACT_APP_SUPABASE_ANON_KEY = (from step 1)
+5. Click Deploy → Your URL: insynch-ops.vercel.app
+
+Option B: Via Vercel CLI
+npm install -g vercel
+vercel login
+vercel --prod
+
+## STEP 5 — Share with Team
+
+Send these to your team:
+
+URL: https://insynch-ops.vercel.app
+Billing team login: billing@insynchhealth.com / (password)
+Executive login: adeel@insynchhealth.com / (password)
+
+## STEP 6 — Install as Phone App (30 sec)
+
+On iPhone:
+1. Open Safari → go to insynch-ops.vercel.app
+2. Tap Share button → "Add to Home Screen"
+3. Tap Add → App appears on home screen like a native app
+
+On Android:
+1. Open Chrome → go to insynch-ops.vercel.app
+2. Tap menu (3 dots) → "Add to Home Screen"
+
+## DAILY WORKFLOW
+
+Back Office team:
+1. Open insynch-ops.vercel.app on any device
+2. Login with billing credentials
+3. Click "🖥️ Billing Ops" → "📤 Upload" tab
+4. Select report date, drop all 6 files
+5. Done — data saved to cloud instantly
+
+Executive (Adeel):
+1. Open app on phone (home screen icon)
+2. Login → "📱 Executive" view
+3. See live KPIs, trends, historical comparison
+4. Switch between Daily/Weekly/Monthly trends
+5. Compare any two reporting periods side by side
+
+## UPDATES
+
+Each time I make changes → just run:
+vercel --prod
+
+Takes 60 seconds to redeploy with zero downtime.
+
+## COST SUMMARY
+
+| Service | Plan | Cost |
+|---------|------|------|
+| Vercel | Hobby | $0/month |
+| Supabase | Free | $0/month |
+| Domain | vercel.app subdomain | $0/month |
+| TOTAL | | $0/month |
+
+Free limits that apply to you:
+- Supabase: 500MB DB (you'll use ~1MB/year), 50,000 auth users
+- Vercel: 100GB bandwidth/month, unlimited deployments
+- Both are completely free for your use case indefinitely
